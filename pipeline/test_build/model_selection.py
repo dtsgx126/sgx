@@ -302,7 +302,7 @@ class Model_Selection:
                 processed_windows += 1
                 print(f'\n--------------------滚动窗口时间点 = {processed_windows}--------------------')
                 
-                
+                start_time = time.time()
                 # 准备训练数据
                 data_train = self.data_2014[day][i:i+self.latest_sec]
                 X_train = data_train.drop(['0'], axis=1)  # 移除标签列
@@ -327,6 +327,8 @@ class Model_Selection:
                 # 执行网格搜索和模型训练
                 self.Grid_fit(X_train, y_train, cv=5, scoring='accuracy')
                 self.model_fit(X_train, y_train, X_test, y_test)
+                end_time = time.time()
+                print(f"  滚动窗口 {processed_windows} 训练和评估耗时: {end_time - start_time:.2f}秒")
             
             # 将单天结果汇总到多天存储
             for key in self.keys:
@@ -559,7 +561,7 @@ def generate_pnl_backtest(pip: Model_Selection, data_2014: List[pd.DataFrame]) -
         spread = 0.2 * data_2014[day]['65'][1800:][9::10].values
         loss = 0.2 * (data_2014[0]['67'][1800:9000-600][9::10].values - 
                      data_2014[day]['67'][1800+600:9000][9::10].values)
-        
+        # 循环每次滚动训练窗口的结果来判定一次是否成交
         for j in range(0, len(pip.cv_acc_day[pip.keys[0]][day]), 1):
             max_al = {}
             for i in range(0, len(pip.keys), 1):

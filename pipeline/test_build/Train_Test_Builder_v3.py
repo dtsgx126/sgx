@@ -790,7 +790,7 @@ if __name__ == '__main__':
     script_dir = os.path.dirname(os.path.abspath(__file__))
     data_path = script_dir  # 使用脚本所在目录
     output_path = './'
-    
+
     print('[Train_Test_Builder_v3.py] 开始执行')
     print(f'数据路径: {data_path}')
     print(f'输出路径: {output_path}')
