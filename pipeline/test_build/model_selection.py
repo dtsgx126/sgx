@@ -286,22 +286,18 @@ class Model_Selection:
             
             print(f'\n========== 第 {day+1} 天 ==========')
             
-            # 滚动窗口遍历 - 按时间戳顺序处理，跳过前100个窗口
-            # 原始完整范围：range(0, len(self.data_2014[day])-self.latest_sec-self.pred_sec, self.pred_sec)
+            # 滚动窗口遍历 - 按时间戳顺序处理
+            # 根据原始Notebook注释，完整范围应该是：range(0, 9000-self.latest_sec-600, self.pred_sec)
+            # 但为了适应实际数据长度，使用动态范围
             max_range = len(self.data_2014[day])-self.latest_sec-self.pred_sec
             if max_range <= 0:
                 print(f"  数据不足以进行滚动窗口分析，数据长度: {len(self.data_2014[day])}, 训练窗口: {self.latest_sec}, 预测窗口: {self.pred_sec}")
                 break
             
-            # 跳过前100个窗口，然后从第100个窗口开始处理直到数据结束
-            start_from = 1 # 从第100个窗口开始
-            if start_from >= max_range:
-                print(f"  起始位置超出数据范围，数据范围: {max_range}, 起始位置: {start_from}")
-                break
-            
             processed_windows = 0
             
-            for i in range(start_from, 1000, self.pred_sec):
+            # 使用完整数据范围进行滚动窗口分析
+            for i in range(0, max_range, self.pred_sec):
                 # 不再检查标签分布，直接执行训练和评估
                 processed_windows += 1
                 print(f'\n--------------------滚动窗口时间点 = {processed_windows}--------------------')
@@ -381,7 +377,7 @@ class Model_Selection:
         返回:
             包含性能统计信息的DataFrame
         """
-        # 计算各项统计指标，只考虑非零值
+        # 计算各项统计指标
         estimators = list(self.acc.keys())
         acc_means = []
         acc_stds = []
@@ -390,25 +386,15 @@ class Model_Selection:
         fscores = []
         
         for x in estimators:
-            # 过滤掉0值，只计算有意义的评估结果
-            valid_acc = [val for val in self.acc[x] if val != 0.0]
-            valid_fscore = [val for val in self.fscore[x] if val != 0.0]
+            # 直接计算所有值的统计量，与原始Notebook保持一致
+            acc_vals = self.acc[x]
+            fscore_vals = self.fscore[x]
             
-            if len(valid_acc) > 0:
-                acc_means.append(np.mean(valid_acc))
-                acc_stds.append(np.std(valid_acc))
-                acc_maxs.append(np.max(valid_acc))
-                acc_mins.append(np.min(valid_acc))
-            else:
-                acc_means.append(0.0)
-                acc_stds.append(0.0)
-                acc_maxs.append(0.0)
-                acc_mins.append(0.0)
-            
-            if len(valid_fscore) > 0:
-                fscores.append(np.mean(valid_fscore))
-            else:
-                fscores.append(0.0)
+            acc_means.append(np.mean(acc_vals))
+            acc_stds.append(np.std(acc_vals))
+            acc_maxs.append(np.max(acc_vals))
+            acc_mins.append(np.min(acc_vals))
+            fscores.append(np.mean(fscore_vals))
         
         # 构建汇总DataFrame
         summary = pd.DataFrame({
@@ -682,14 +668,13 @@ def main():
             'min_samples_leaf': [3]
         },
         'AdaBoostClassifier': {
-            # 使用 estimator__ 前缀访问基估计器参数（sklearn新版本）
+            # 使用 estimator__ 前缀访问基估计器参数（新版本sklearn）
             'estimator__criterion': ['entropy'],
             'estimator__max_depth': [None],
             'estimator__min_samples_leaf': [3],
             'estimator__min_samples_split': [2],
             'estimator__max_features': [None],
-            'n_estimators': [10],
-            'learning_rate': [1.0]
+            'n_estimators': [10]
         },
         'GradientBoostingClassifier': {
             'max_features': [None],
