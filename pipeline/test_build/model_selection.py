@@ -360,6 +360,7 @@ class Model_Selection:
             # According to original Notebook comment, full range should be: range(0, 9000-self.latest_sec-600, self.pred_sec)
             # But to adapt to actual data length, use dynamic range
             max_range = len(self.data_2014[day])-self.latest_sec-self.pred_sec
+            # max_range = 100
             if max_range <= 0:
                 print(f"  滚动窗口分析数据不足, 数据长度: {len(self.data_2014[day])}, 训练窗口: {self.latest_sec}, 预测窗口: {self.pred_sec}")
                 break
@@ -780,14 +781,13 @@ def create_visualizations(pip: Model_Selection, data_2014: List[pd.DataFrame],
     plt.close()
     print(f"  已保存: {os.path.join(OUTPUT_DIR, 'best_cv_scores.png')}")
     
-    
+    generate_precision_1_chart(pip)
+    save_model_results_to_csv(pip)
     # 7. P&L backtest chart
     print("正在生成盈亏回测图...")
     generate_pnl_backtest(pip, data_2014)
 
-    # 8. Precision when predicting 1 chart
-    print("正在生成预测为1时的精确率图...")
-    generate_precision_1_chart(pip)
+    # Note: Precision when predicting 1 chart is generated in step 6 to avoid duplication
 
 
 def generate_pnl_backtest(pip: Model_Selection, data_2014: List[pd.DataFrame]) -> None:
@@ -882,7 +882,7 @@ def generate_precision_1_chart(pip: Model_Selection) -> None:
     # Set plot style
     sns.set_style("whitegrid")
     
-    # Generate chart for precision when predicting 1
+    # Generate chart for precision when predicting 1 (each rolling window test set)
     plt.figure(figsize=(18, 6))
     color_ = ['r', 'orange', 'y', 'g', 'b']
     for index, key in enumerate(pip.keys):
@@ -890,24 +890,26 @@ def generate_precision_1_chart(pip: Model_Selection) -> None:
                 color=color_[index], lw=1, markersize=3)
     plt.legend(loc=0)
     plt.xlabel('Rolling Window Index', size=15)
-    plt.ylabel('Precision for 1', size=15)
+    plt.ylabel('Precision for 1 (Predicted=1, Actual=1)', size=15)
+    plt.title('Precision for 1 in Each Rolling Window Test Set', size=16)
     plt.savefig(os.path.join(OUTPUT_DIR, 'precision_1_chart.png'), dpi=150, bbox_inches='tight')
     plt.close()
     print(f"  已保存: {os.path.join(OUTPUT_DIR, 'precision_1_chart.png')}")
     
-    # Generate chart for precision when predicting 0
+    # Generate chart for precision when predicting 0 (each rolling window test set)
     plt.figure(figsize=(18, 6))
     for index, key in enumerate(pip.keys):
         plt.plot(np.array(pip.precision_0_day[key])[0], '-o', label=key, 
                 color=color_[index], lw=1, markersize=3)
     plt.legend(loc=0)
     plt.xlabel('Rolling Window Index', size=15)
-    plt.ylabel('Precision for 0', size=15)
+    plt.ylabel('Precision for 0 (Predicted=0, Actual=0)', size=15)
+    plt.title('Precision for 0 in Each Rolling Window Test Set', size=16)
     plt.savefig(os.path.join(OUTPUT_DIR, 'precision_0_chart.png'), dpi=150, bbox_inches='tight')
     plt.close()
     print(f"  已保存: {os.path.join(OUTPUT_DIR, 'precision_0_chart.png')}")
     
-    # Generate chart for predicted count 1
+    # Generate chart for predicted count 1 (each rolling window test set)
     plt.figure(figsize=(18, 6))
     for index, key in enumerate(pip.keys):
         plt.plot(np.array(pip.pred_count_1_day[key])[0], '-o', label=key, 
@@ -915,11 +917,12 @@ def generate_precision_1_chart(pip: Model_Selection) -> None:
     plt.legend(loc=0)
     plt.xlabel('Rolling Window Index', size=15)
     plt.ylabel('Predicted Count 1', size=15)
+    plt.title('Predicted Count 1 in Each Rolling Window Test Set', size=16)
     plt.savefig(os.path.join(OUTPUT_DIR, 'pred_count_1_chart.png'), dpi=150, bbox_inches='tight')
     plt.close()
     print(f"  已保存: {os.path.join(OUTPUT_DIR, 'pred_count_1_chart.png')}")
     
-    # Generate chart for predicted count 0
+    # Generate chart for predicted count 0 (each rolling window test set)
     plt.figure(figsize=(18, 6))
     for index, key in enumerate(pip.keys):
         plt.plot(np.array(pip.pred_count_0_day[key])[0], '-o', label=key, 
@@ -927,6 +930,7 @@ def generate_precision_1_chart(pip: Model_Selection) -> None:
     plt.legend(loc=0)
     plt.xlabel('Rolling Window Index', size=15)
     plt.ylabel('Predicted Count 0', size=15)
+    plt.title('Predicted Count 0 in Each Rolling Window Test Set', size=16)
     plt.savefig(os.path.join(OUTPUT_DIR, 'pred_count_0_chart.png'), dpi=150, bbox_inches='tight')
     plt.close()
     print(f"  已保存: {os.path.join(OUTPUT_DIR, 'pred_count_0_chart.png')}")
@@ -1351,8 +1355,8 @@ def main():
     
     # -------------------- 6. Generate Additional Charts and Save Results --------------------
     print("\n[步骤 6] 生成附加图表并保存结果...")
-    generate_precision_1_chart(pip)
-    save_model_results_to_csv(pip)
+    # generate_precision_1_chart(pip)
+    # save_model_results_to_csv(pip)
     
     print("\n" + "="*60)
     print("  所有任务完成!")
