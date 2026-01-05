@@ -3,16 +3,38 @@
   "train_dates": ["2025-12-31"],
   "validation_dates": ["2025-12-30"],
   "data_params": {
-    "start_time": "09:00:00",
-    "end_time": "15:00:00",
+    "start_time": "09:00:00:000",
+    "end_time": "15:00:00:000",
     "filter_after_time": "09:45:00",
     "order_book_depth": 10
+  },
+  "time_period_filter": {
+    "enabled": true,
+    "mode": "custom",
+    "custom_start_time": "09:45:00:000",
+    "custom_end_time": "14:55:00:000",
+    "preset_period": null
+  },
+  "enhanced_feature_params": {
+    "enabled": true,
+    "sampling_interval_ms": 1000,
+    "event_window_ms": 1000,
+    "orderbook_depth": 10
+  },
+  "trend_label_params": {
+    "enabled": true,
+    "future_window_ms": 1000,
+    "price_threshold": 1.002
   },
   "feature_params": {
     "time_multiplier": 5.0
   },
   "label_params": {
     "traded_time": 300
+  },
+  "validation": {
+    "enabled": true,
+    "output_report": true
   },
   "visualization": {
     "enable": true,

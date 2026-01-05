@@ -1,0 +1,81 @@
+{
+  "symbol": "123072",
+  "dates": [
+    "2025-12-31"
+  ],
+  "sampling_interval_ms": 1000,
+  "feature_count": 48,
+  "total_columns": 50,
+  "label_threshold": 1.002,
+  "event_window_ms": 1000,
+  "future_window_ms": 1000,
+  "label_distribution": {
+    "2025-12-31_09:45:00:000_14:55:00:000": {
+      "-1": 0,
+      "-1_pct": 0.0,
+      "0": 1645,
+      "0_pct": 100.0,
+      "1": 0,
+      "1_pct": 0.0,
+      "total": 1645
+    }
+  },
+  "feature_columns": {
+    "orderbook_depth": [
+      "bid_price_1",
+      "bid_price_2",
+      "bid_price_3",
+      "bid_price_4",
+      "bid_price_5",
+      "bid_price_6",
+      "bid_price_7",
+      "bid_price_8",
+      "bid_price_9",
+      "bid_price_10",
+      "ask_price_1",
+      "ask_price_2",
+      "ask_price_3",
+      "ask_price_4",
+      "ask_price_5",
+      "ask_price_6",
+      "ask_price_7",
+      "ask_price_8",
+      "ask_price_9",
+      "ask_price_10",
+      "bid_volume_1",
+      "bid_volume_2",
+      "bid_volume_3",
+      "bid_volume_4",
+      "bid_volume_5",
+      "bid_volume_6",
+      "bid_volume_7",
+      "bid_volume_8",
+      "bid_volume_9",
+      "bid_volume_10",
+      "ask_volume_1",
+      "ask_volume_2",
+      "ask_volume_3",
+      "ask_volume_4",
+      "ask_volume_5",
+      "ask_volume_6",
+      "ask_volume_7",
+      "ask_volume_8",
+      "ask_volume_9",
+      "ask_volume_10"
+    ],
+    "event_statistics": [
+      "active_buy_volume",
+      "active_buy_amount",
+      "active_sell_volume",
+      "active_sell_amount",
+      "cancel_buy_volume",
+      "cancel_buy_amount",
+      "cancel_sell_volume",
+      "cancel_sell_amount"
+    ]
+  },
+  "generation_time": "2026-01-05 23:21:28",
+  "data_files": [
+    "orderbook_features_123072_20251231_094500000_145500000.csv"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "validation_time": "2026-01-05 23:21:28",
+  "data_file": "orderbook_features_123072_20251231_094500000_145500000.csv",
+  "total_rows": 1645,
+  "total_columns": 50,
+  "checks": {
+    "timestamp_continuity": {
+      "status": "WARNING",
+      "expected_interval_ms": 1000,
+      "actual_mean_interval_ms": 11310.95498783455,
+      "interval_std_ms": 133477.12800942245,
+      "max_deviation_pct": 1031.0954987834548
+    },
+    "missing_values": {
+      "status": "PASS",
+      "missing_count": 0,
+      "missing_rate": 0.0,
+      "columns_with_missing": []
+    },
+    "price_validity": {
+      "status": "PASS",
+      "bid_ask_violations": 0,
+      "violation_rate": 0.0,
+      "violation_indices": []
+    },
+    "volume_nonnegativity": {
+      "status": "PASS",
+      "negative_count": 0,
+      "columns_checked": 24
+    },
+    "label_completeness": {
+      "status": "PASS",
+      "invalid_label_count": 0,
+      "label_values": [
+        0
+      ]
+    },
+    "label_distribution": {
+      "status": "WARNING",
+      "label_-1": 0,
+      "label_0": 1645,
+      "label_1": 0,
+      "label_-1_pct": 0.0,
+      "label_0_pct": 100.0,
+      "label_1_pct": 0.0
+    },
+    "zero_value_ratio": {
+      "status": "PASS",
+      "orderbook_zero_ratio": 7.0530533296490745,
+      "event_zero_ratio": 77.58358662613982
+    },
+    "price_jump_anomaly": {
+      "status": "PASS",
+      "anomaly_count": 0,
+      "anomaly_rate": 0.0,
+      "threshold_pct": 5.0
+    },
+    "consistency_checks": {
+      "status": "PASS",
+      "bid_ask_spread": {
+        "violations": 0,
+        "violation_rate": 0.0
+      },
+      "amount_volume_consistency": {
+        "violations": 0,
+        "violation_rate": 0.0
+      }
+    }
+  },
+  "overall_status": "PASS_WITH_WARNINGS",
+  "warnings": [
+    "timestamp_continuity: {'status': 'WARNING', 'expected_interval_ms': 1000, 'actual_mean_interval_ms': 11310.95498783455, 'interval_std_ms': 133477.12800942245, 'max_deviation_pct': 1031.0954987834548}",
+    "label_distribution: {'status': 'WARNING', 'label_-1': 0, 'label_0': 1645, 'label_1': 0, 'label_-1_pct': 0.0, 'label_0_pct': 100.0, 'label_1_pct': 0.0}"
+  ],
+  "errors": []
+}

@@ -1,0 +1,280 @@
+2026-01-05 23:21:04,443 - __main__ - INFO - ============================================================
+2026-01-05 23:21:04,444 - __main__ - INFO - 增强特征提取与标签生成 - 开始执行
+2026-01-05 23:21:04,444 - __main__ - INFO - ============================================================
+2026-01-05 23:21:04,444 - __main__ - INFO - 
+[步骤1/9] 加载配置
+2026-01-05 23:21:04,444 - __main__ - INFO - 加载配置文件: ../config/train_config.json
+2026-01-05 23:21:04,444 - __main__ - INFO - 配置加载完成: {
+  "symbol": "123072",
+  "train_dates": [
+    "2025-12-31"
+  ],
+  "validation_dates": [
+    "2025-12-30"
+  ],
+  "data_params": {
+    "start_time": "09:00:00:000",
+    "end_time": "15:00:00:000",
+    "filter_after_time": "09:45:00",
+    "order_book_depth": 10
+  },
+  "time_period_filter": {
+    "enabled": true,
+    "mode": "custom",
+    "custom_start_time": "09:45:00:000",
+    "custom_end_time": "14:55:00:000",
+    "preset_period": null
+  },
+  "enhanced_feature_params": {
+    "enabled": true,
+    "sampling_interval_ms": 1000,
+    "event_window_ms": 1000,
+    "orderbook_depth": 10
+  },
+  "trend_label_params": {
+    "enabled": true,
+    "future_window_ms": 1000,
+    "price_threshold": 1.002
+  },
+  "feature_params": {
+    "time_multiplier": 5.0
+  },
+  "label_params": {
+    "traded_time": 300
+  },
+  "validation": {
+    "enabled": true,
+    "output_report": true
+  },
+  "visualization": {
+    "enable": true,
+    "output_dir": "./output/visualizations"
+  },
+  "output_dir": "./output",
+  "save_metadata": true
+}
+2026-01-05 23:21:04,445 - __main__ - INFO - 加载数据库配置: ../config/db_config.json
+2026-01-05 23:21:04,445 - __main__ - INFO - 数据库配置加载完成
+2026-01-05 23:21:04,445 - __main__ - INFO - 
+[步骤2/9] 连接数据库
+2026-01-05 23:21:04,505 - data.database - INFO - Database connection pool created successfully: localhost:5432/postgres
+2026-01-05 23:21:04,507 - data.database - INFO - Database connection test successful
+2026-01-05 23:21:04,508 - __main__ - INFO - 数据库连接成功
+2026-01-05 23:21:04,508 - __main__ - INFO - 
+============================================================
+2026-01-05 23:21:04,508 - __main__ - INFO - 处理交易日期: 2025-12-31
+2026-01-05 23:21:04,508 - __main__ - INFO - ============================================================
+2026-01-05 23:21:04,508 - __main__ - INFO - 
+[步骤3/9] 完整重构订单簿 - 2025-12-31
+2026-01-05 23:21:04,508 - enhanced.orderbook_manager - INFO - OrderBookManager初始化: symbol=123072, date=2025-12-31, time_range=09:00:00:000~15:00:00:000, depth=10
+2026-01-05 23:21:04,508 - enhanced.orderbook_manager - INFO - 开始完整重构订单簿...
+2026-01-05 23:21:04,508 - enhanced.orderbook_manager - INFO - 加载order数据: 9 hours 0 minutes 0.0 seconds ~ 15 hours 0 minutes 0.0 seconds
+2026-01-05 23:21:04,631 - data.database - INFO - Loaded 3237 order ticks for 123072 on 2025-12-31
+2026-01-05 23:21:04,631 - enhanced.orderbook_manager - INFO - 加载trans数据: 9 hours 0 minutes 0.0 seconds ~ 15 hours 0 minutes 0.0 seconds
+2026-01-05 23:21:04,739 - data.database - INFO - Loaded 2446 trans ticks for 123072 on 2025-12-31
+2026-01-05 23:21:04,739 - enhanced.orderbook_manager - INFO - 合并tick数据: order=3237, trans=2446
+2026-01-05 23:21:04,741 - data.database - INFO - Merged 5683 ticks (order: 3237, trans: 2446)
+2026-01-05 23:21:04,741 - enhanced.orderbook_manager - INFO - 开始逐tick重构,总共5683条tick...
+2026-01-05 23:21:05,013 - enhanced.orderbook_manager - INFO - 订单簿重构完成: 快照数=5683, 事件数=5683, 订单价格映射=3237
+2026-01-05 23:21:05,013 - __main__ - INFO - 订单簿重构完成: 快照数=5683
+2026-01-05 23:21:05,014 - __main__ - INFO - 
+[步骤4/9] 时间段筛选
+2026-01-05 23:21:05,014 - enhanced.orderbook_manager - INFO - 时间范围筛选: 09:45:00:000~14:55:00:000, 筛选前=5683, 筛选后=4357
+2026-01-05 23:21:05,014 - __main__ - INFO - 筛选后快照数: 4357
+2026-01-05 23:21:05,014 - __main__ - INFO - 
+[步骤5/9] 时间间隔采样
+2026-01-05 23:21:05,015 - enhanced.time_sampler - INFO - TimeSampler初始化: interval=1000ms
+2026-01-05 23:21:05,015 - enhanced.time_sampler - INFO - 开始采样: 原始快照数=4357, 采样间隔=1000ms
+2026-01-05 23:21:05,028 - enhanced.time_sampler - INFO - 采样完成: 采样后快照数=1645, 采样率=37.76%
+2026-01-05 23:21:05,028 - __main__ - INFO - 采样完成: {'original_count': 4357, 'sampled_count': 1645, 'sampling_rate': 0.3775533624053248, 'time_span_seconds': 18595.21, 'expected_interval_ms': 1000, 'actual_mean_interval_ms': 11310.95498783455, 'interval_deviation_pct': 1031.0954987834548}
+2026-01-05 23:21:05,028 - __main__ - INFO - 
+[步骤6/9] 增强特征提取
+2026-01-05 23:21:05,028 - enhanced.enhanced_extractor - INFO - EnhancedFeatureExtractor初始化: event_window=1000ms, depth=10
+2026-01-05 23:21:05,028 - enhanced.enhanced_extractor - INFO - 开始提取特征: 采样快照数=1645, 事件流大小=5683
+2026-01-05 23:21:05,296 - enhanced.enhanced_extractor - INFO - 已提取特征 1000/1645
+2026-01-05 23:21:05,438 - enhanced.enhanced_extractor - INFO - 特征提取完成: 特征矩阵形状=(1645, 48)
+2026-01-05 23:21:05,438 - __main__ - INFO - 特征提取完成: 形状=(1645, 48)
+2026-01-05 23:21:05,438 - __main__ - INFO - 
+[步骤7/9] 三分类标签生成
+2026-01-05 23:21:05,439 - enhanced.trend_labeler - INFO - TrendLabelGenerator初始化: future_window=1000ms, threshold=1.002
+2026-01-05 23:21:05,439 - enhanced.trend_labeler - INFO - 开始生成标签: 采样快照数=1645, 原始快照数=5683
+2026-01-05 23:21:05,763 - enhanced.trend_labeler - INFO - 已生成标签 1000/1645
+2026-01-05 23:21:05,954 - enhanced.trend_labeler - INFO - 标签生成完成: {'-1': 0, '-1_pct': 0.0, '0': 1645, '0_pct': 100.0, '1': 0, '1_pct': 0.0, 'total': 1645}
+2026-01-05 23:21:05,954 - enhanced.trend_labeler - WARNING - 下跌标签占比过低: 0.00%, 建议调整阈值或采样间隔
+2026-01-05 23:21:05,954 - enhanced.trend_labeler - WARNING - 上涨标签占比过低: 0.00%, 建议调整阈值或采样间隔
+2026-01-05 23:21:05,954 - enhanced.trend_labeler - WARNING - 震荡标签占比过高: 100.00%, 建议调整阈值
+2026-01-05 23:21:05,954 - __main__ - INFO - 标签生成完成: {'-1': 0, '-1_pct': 0.0, '0': 1645, '0_pct': 100.0, '1': 0, '1_pct': 0.0, 'total': 1645}
+2026-01-05 23:21:05,954 - __main__ - INFO - 
+[步骤8/9] 时序数据导出
+2026-01-05 23:21:05,955 - enhanced.time_series_exporter - INFO - TimeSeriesExporter初始化: output_dir=./output
+2026-01-05 23:21:05,955 - enhanced.time_series_exporter - INFO - 开始导出数据: 样本数=1645
+2026-01-05 23:21:05,961 - enhanced.time_series_exporter - INFO - 导出CSV文件: ./output\orderbook_features_123072_20251231_094500000_145500000.csv
+2026-01-05 23:21:05,999 - enhanced.time_series_exporter - INFO - 元数据已保存: ./output\metadata.json
+2026-01-05 23:21:05,999 - enhanced.time_series_exporter - INFO - 导出完成: ./output\orderbook_features_123072_20251231_094500000_145500000.csv, 行数=1645, 列数=50
+2026-01-05 23:21:05,999 - __main__ - INFO - 数据导出完成: ./output\orderbook_features_123072_20251231_094500000_145500000.csv
+2026-01-05 23:21:05,999 - __main__ - INFO - 
+[步骤9/9] 数据完整性验证
+2026-01-05 23:21:05,999 - enhanced.data_validator - INFO - DataValidator初始化: output_dir=./output
+2026-01-05 23:21:06,000 - enhanced.data_validator - INFO - 开始验证数据: ./output\orderbook_features_123072_20251231_094500000_145500000.csv
+2026-01-05 23:21:06,057 - __main__ - ERROR - 执行过程中发生错误: Object of type int64 is not JSON serializable
+Traceback (most recent call last):
+  File "H:\dev\SGX-Full-OrderBook-Tick-Data-Trading-Strategy-master\order_book\enhanced\train_enhanced.py", line 251, in main
+    validation_report = validator.validate(
+        csv_filepath=csv_filepath,
+        expected_interval_ms=sampling_interval_ms
+    )
+  File "H:\dev\SGX-Full-OrderBook-Tick-Data-Trading-Strategy-master\order_book\enhanced\data_validator.py", line 82, in validate
+    self._save_report(report)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "H:\dev\SGX-Full-OrderBook-Tick-Data-Trading-Strategy-master\order_book\enhanced\data_validator.py", line 341, in _save_report
+    json.dump(report, f, indent=2, ensure_ascii=False)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python313\Lib\json\__init__.py", line 179, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "C:\Python313\Lib\json\encoder.py", line 433, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "C:\Python313\Lib\json\encoder.py", line 407, in _iterencode_dict
+    yield from chunks
+  File "C:\Python313\Lib\json\encoder.py", line 407, in _iterencode_dict
+    yield from chunks
+  File "C:\Python313\Lib\json\encoder.py", line 407, in _iterencode_dict
+    yield from chunks
+  File "C:\Python313\Lib\json\encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "C:\Python313\Lib\json\encoder.py", line 440, in _iterencode
+    o = _default(o)
+  File "C:\Python313\Lib\json\encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type int64 is not JSON serializable
+2026-01-05 23:21:06,061 - data.database - INFO - All database connections closed
+2026-01-05 23:21:06,061 - __main__ - INFO - 数据库连接已关闭
+2026-01-05 23:21:27,156 - __main__ - INFO - ============================================================
+2026-01-05 23:21:27,156 - __main__ - INFO - 增强特征提取与标签生成 - 开始执行
+2026-01-05 23:21:27,157 - __main__ - INFO - ============================================================
+2026-01-05 23:21:27,157 - __main__ - INFO - 
+[步骤1/9] 加载配置
+2026-01-05 23:21:27,157 - __main__ - INFO - 加载配置文件: ../config/train_config.json
+2026-01-05 23:21:27,157 - __main__ - INFO - 配置加载完成: {
+  "symbol": "123072",
+  "train_dates": [
+    "2025-12-31"
+  ],
+  "validation_dates": [
+    "2025-12-30"
+  ],
+  "data_params": {
+    "start_time": "09:00:00:000",
+    "end_time": "15:00:00:000",
+    "filter_after_time": "09:45:00",
+    "order_book_depth": 10
+  },
+  "time_period_filter": {
+    "enabled": true,
+    "mode": "custom",
+    "custom_start_time": "09:45:00:000",
+    "custom_end_time": "14:55:00:000",
+    "preset_period": null
+  },
+  "enhanced_feature_params": {
+    "enabled": true,
+    "sampling_interval_ms": 1000,
+    "event_window_ms": 1000,
+    "orderbook_depth": 10
+  },
+  "trend_label_params": {
+    "enabled": true,
+    "future_window_ms": 1000,
+    "price_threshold": 1.002
+  },
+  "feature_params": {
+    "time_multiplier": 5.0
+  },
+  "label_params": {
+    "traded_time": 300
+  },
+  "validation": {
+    "enabled": true,
+    "output_report": true
+  },
+  "visualization": {
+    "enable": true,
+    "output_dir": "./output/visualizations"
+  },
+  "output_dir": "./output",
+  "save_metadata": true
+}
+2026-01-05 23:21:27,157 - __main__ - INFO - 加载数据库配置: ../config/db_config.json
+2026-01-05 23:21:27,158 - __main__ - INFO - 数据库配置加载完成
+2026-01-05 23:21:27,158 - __main__ - INFO - 
+[步骤2/9] 连接数据库
+2026-01-05 23:21:27,205 - data.database - INFO - Database connection pool created successfully: localhost:5432/postgres
+2026-01-05 23:21:27,208 - data.database - INFO - Database connection test successful
+2026-01-05 23:21:27,208 - __main__ - INFO - 数据库连接成功
+2026-01-05 23:21:27,208 - __main__ - INFO - 
+============================================================
+2026-01-05 23:21:27,208 - __main__ - INFO - 处理交易日期: 2025-12-31
+2026-01-05 23:21:27,208 - __main__ - INFO - ============================================================
+2026-01-05 23:21:27,208 - __main__ - INFO - 
+[步骤3/9] 完整重构订单簿 - 2025-12-31
+2026-01-05 23:21:27,208 - enhanced.orderbook_manager - INFO - OrderBookManager初始化: symbol=123072, date=2025-12-31, time_range=09:00:00:000~15:00:00:000, depth=10
+2026-01-05 23:21:27,209 - enhanced.orderbook_manager - INFO - 开始完整重构订单簿...
+2026-01-05 23:21:27,209 - enhanced.orderbook_manager - INFO - 加载order数据: 9 hours 0 minutes 0.0 seconds ~ 15 hours 0 minutes 0.0 seconds
+2026-01-05 23:21:27,335 - data.database - INFO - Loaded 3237 order ticks for 123072 on 2025-12-31
+2026-01-05 23:21:27,335 - enhanced.orderbook_manager - INFO - 加载trans数据: 9 hours 0 minutes 0.0 seconds ~ 15 hours 0 minutes 0.0 seconds
+2026-01-05 23:21:27,444 - data.database - INFO - Loaded 2446 trans ticks for 123072 on 2025-12-31
+2026-01-05 23:21:27,445 - enhanced.orderbook_manager - INFO - 合并tick数据: order=3237, trans=2446
+2026-01-05 23:21:27,446 - data.database - INFO - Merged 5683 ticks (order: 3237, trans: 2446)
+2026-01-05 23:21:27,446 - enhanced.orderbook_manager - INFO - 开始逐tick重构,总共5683条tick...
+2026-01-05 23:21:27,708 - enhanced.orderbook_manager - INFO - 订单簿重构完成: 快照数=5683, 事件数=5683, 订单价格映射=3237
+2026-01-05 23:21:27,709 - __main__ - INFO - 订单簿重构完成: 快照数=5683
+2026-01-05 23:21:27,709 - __main__ - INFO - 
+[步骤4/9] 时间段筛选
+2026-01-05 23:21:27,709 - enhanced.orderbook_manager - INFO - 时间范围筛选: 09:45:00:000~14:55:00:000, 筛选前=5683, 筛选后=4357
+2026-01-05 23:21:27,709 - __main__ - INFO - 筛选后快照数: 4357
+2026-01-05 23:21:27,710 - __main__ - INFO - 
+[步骤5/9] 时间间隔采样
+2026-01-05 23:21:27,710 - enhanced.time_sampler - INFO - TimeSampler初始化: interval=1000ms
+2026-01-05 23:21:27,710 - enhanced.time_sampler - INFO - 开始采样: 原始快照数=4357, 采样间隔=1000ms
+2026-01-05 23:21:27,723 - enhanced.time_sampler - INFO - 采样完成: 采样后快照数=1645, 采样率=37.76%
+2026-01-05 23:21:27,723 - __main__ - INFO - 采样完成: {'original_count': 4357, 'sampled_count': 1645, 'sampling_rate': 0.3775533624053248, 'time_span_seconds': 18595.21, 'expected_interval_ms': 1000, 'actual_mean_interval_ms': 11310.95498783455, 'interval_deviation_pct': 1031.0954987834548}
+2026-01-05 23:21:27,723 - __main__ - INFO - 
+[步骤6/9] 增强特征提取
+2026-01-05 23:21:27,723 - enhanced.enhanced_extractor - INFO - EnhancedFeatureExtractor初始化: event_window=1000ms, depth=10
+2026-01-05 23:21:27,723 - enhanced.enhanced_extractor - INFO - 开始提取特征: 采样快照数=1645, 事件流大小=5683
+2026-01-05 23:21:27,969 - enhanced.enhanced_extractor - INFO - 已提取特征 1000/1645
+2026-01-05 23:21:28,104 - enhanced.enhanced_extractor - INFO - 特征提取完成: 特征矩阵形状=(1645, 48)
+2026-01-05 23:21:28,104 - __main__ - INFO - 特征提取完成: 形状=(1645, 48)
+2026-01-05 23:21:28,105 - __main__ - INFO - 
+[步骤7/9] 三分类标签生成
+2026-01-05 23:21:28,105 - enhanced.trend_labeler - INFO - TrendLabelGenerator初始化: future_window=1000ms, threshold=1.002
+2026-01-05 23:21:28,105 - enhanced.trend_labeler - INFO - 开始生成标签: 采样快照数=1645, 原始快照数=5683
+2026-01-05 23:21:28,451 - enhanced.trend_labeler - INFO - 已生成标签 1000/1645
+2026-01-05 23:21:28,636 - enhanced.trend_labeler - INFO - 标签生成完成: {'-1': 0, '-1_pct': 0.0, '0': 1645, '0_pct': 100.0, '1': 0, '1_pct': 0.0, 'total': 1645}
+2026-01-05 23:21:28,636 - enhanced.trend_labeler - WARNING - 下跌标签占比过低: 0.00%, 建议调整阈值或采样间隔
+2026-01-05 23:21:28,636 - enhanced.trend_labeler - WARNING - 上涨标签占比过低: 0.00%, 建议调整阈值或采样间隔
+2026-01-05 23:21:28,636 - enhanced.trend_labeler - WARNING - 震荡标签占比过高: 100.00%, 建议调整阈值
+2026-01-05 23:21:28,637 - __main__ - INFO - 标签生成完成: {'-1': 0, '-1_pct': 0.0, '0': 1645, '0_pct': 100.0, '1': 0, '1_pct': 0.0, 'total': 1645}
+2026-01-05 23:21:28,637 - __main__ - INFO - 
+[步骤8/9] 时序数据导出
+2026-01-05 23:21:28,637 - enhanced.time_series_exporter - INFO - TimeSeriesExporter初始化: output_dir=./output
+2026-01-05 23:21:28,637 - enhanced.time_series_exporter - INFO - 开始导出数据: 样本数=1645
+2026-01-05 23:21:28,641 - enhanced.time_series_exporter - INFO - 导出CSV文件: ./output\orderbook_features_123072_20251231_094500000_145500000.csv
+2026-01-05 23:21:28,672 - enhanced.time_series_exporter - INFO - 元数据已保存: ./output\metadata.json
+2026-01-05 23:21:28,672 - enhanced.time_series_exporter - INFO - 导出完成: ./output\orderbook_features_123072_20251231_094500000_145500000.csv, 行数=1645, 列数=50
+2026-01-05 23:21:28,673 - __main__ - INFO - 数据导出完成: ./output\orderbook_features_123072_20251231_094500000_145500000.csv
+2026-01-05 23:21:28,673 - __main__ - INFO - 
+[步骤9/9] 数据完整性验证
+2026-01-05 23:21:28,673 - enhanced.data_validator - INFO - DataValidator初始化: output_dir=./output
+2026-01-05 23:21:28,673 - enhanced.data_validator - INFO - 开始验证数据: ./output\orderbook_features_123072_20251231_094500000_145500000.csv
+2026-01-05 23:21:28,720 - enhanced.data_validator - INFO - 验证报告已保存: ./output\validation_report.json
+2026-01-05 23:21:28,721 - enhanced.data_validator - INFO - 验证完成: PASS_WITH_WARNINGS
+2026-01-05 23:21:28,721 - __main__ - INFO - 验证完成: PASS_WITH_WARNINGS
+2026-01-05 23:21:28,722 - __main__ - INFO - 
+============================================================
+2026-01-05 23:21:28,722 - __main__ - INFO - 增强特征提取与标签生成 - 执行完成
+2026-01-05 23:21:28,722 - __main__ - INFO - 总耗时: 1.56 秒
+2026-01-05 23:21:28,722 - __main__ - INFO - ============================================================
+2026-01-05 23:21:28,722 - data.database - INFO - All database connections closed
+2026-01-05 23:21:28,722 - __main__ - INFO - 数据库连接已关闭
