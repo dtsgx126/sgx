@@ -1,6 +1,6 @@
 {
   "symbol": "123072",
-  "train_dates": ["2025-12-31"],
+  "train_dates": ["2025-12-30"],
   "validation_dates": ["2025-12-30"],
   "data_params": {
     "start_time": "09:00:00:000",

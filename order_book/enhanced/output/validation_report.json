@@ -1,15 +1,15 @@
 {
-  "validation_time": "2026-01-05 23:21:28",
-  "data_file": "orderbook_features_123072_20251231_094500000_145500000.csv",
-  "total_rows": 1645,
+  "validation_time": "2026-01-06 02:02:17",
+  "data_file": "orderbook_features_123072_20251230_094500000_145500000.csv",
+  "total_rows": 1275,
   "total_columns": 50,
   "checks": {
     "timestamp_continuity": {
       "status": "WARNING",
       "expected_interval_ms": 1000,
-      "actual_mean_interval_ms": 11310.95498783455,
-      "interval_std_ms": 133477.12800942245,
-      "max_deviation_pct": 1031.0954987834548
+      "actual_mean_interval_ms": 14598.108320251178,
+      "interval_std_ms": 151825.4221176762,
+      "max_deviation_pct": 1359.8108320251179
     },
     "missing_values": {
       "status": "PASS",
@@ -38,7 +38,7 @@
     "label_distribution": {
       "status": "WARNING",
       "label_-1": 0,
-      "label_0": 1645,
+      "label_0": 1275,
       "label_1": 0,
       "label_-1_pct": 0.0,
       "label_0_pct": 100.0,
@@ -46,8 +46,8 @@
     },
     "zero_value_ratio": {
       "status": "PASS",
-      "orderbook_zero_ratio": 7.0530533296490745,
-      "event_zero_ratio": 77.58358662613982
+      "orderbook_zero_ratio": 7.144385026737968,
+      "event_zero_ratio": 78.58823529411765
     },
     "price_jump_anomaly": {
       "status": "PASS",
@@ -69,8 +69,8 @@
   },
   "overall_status": "PASS_WITH_WARNINGS",
   "warnings": [
-    "timestamp_continuity: {'status': 'WARNING', 'expected_interval_ms': 1000, 'actual_mean_interval_ms': 11310.95498783455, 'interval_std_ms': 133477.12800942245, 'max_deviation_pct': 1031.0954987834548}",
-    "label_distribution: {'status': 'WARNING', 'label_-1': 0, 'label_0': 1645, 'label_1': 0, 'label_-1_pct': 0.0, 'label_0_pct': 100.0, 'label_1_pct': 0.0}"
+    "timestamp_continuity: {'status': 'WARNING', 'expected_interval_ms': 1000, 'actual_mean_interval_ms': 14598.108320251178, 'interval_std_ms': 151825.4221176762, 'max_deviation_pct': 1359.8108320251179}",
+    "label_distribution: {'status': 'WARNING', 'label_-1': 0, 'label_0': 1275, 'label_1': 0, 'label_-1_pct': 0.0, 'label_0_pct': 100.0, 'label_1_pct': 0.0}"
   ],
   "errors": []
 }
