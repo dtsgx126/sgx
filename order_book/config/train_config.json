@@ -1,0 +1,23 @@
+{
+  "symbol": "123072",
+  "train_dates": ["2025-12-31"],
+  "validation_dates": ["2025-12-30"],
+  "data_params": {
+    "start_time": "09:00:00",
+    "end_time": "15:00:00",
+    "filter_after_time": "09:45:00",
+    "order_book_depth": 10
+  },
+  "feature_params": {
+    "time_multiplier": 5.0
+  },
+  "label_params": {
+    "traded_time": 300
+  },
+  "visualization": {
+    "enable": true,
+    "output_dir": "./output/visualizations"
+  },
+  "output_dir": "./output",
+  "save_metadata": true
+}
